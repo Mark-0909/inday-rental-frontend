@@ -355,9 +355,10 @@ export default function EditBillingModal({
             Room
             <select
               required
+              disabled={Boolean(draft.tenantId)}
               value={draft.roomId}
               onChange={(e) => updateDraft("roomId", e.target.value)}
-              className="mt-2 w-full rounded-md border border-[#dcd9d1] bg-white px-3 py-2.5 font-normal outline-none focus:border-[#397052] dark:border-white/10 dark:bg-[#1a1a1a] dark:text-white dark:focus:border-[#55a278]"
+              className="mt-2 w-full rounded-md border border-[#dcd9d1] bg-white px-3 py-2.5 font-normal outline-none focus:border-[#397052] disabled:cursor-not-allowed disabled:opacity-70 dark:border-white/10 dark:bg-[#1a1a1a] dark:text-white dark:focus:border-[#55a278]"
             >
               <option value="">Select Room</option>
               {rooms.map((room) => (
