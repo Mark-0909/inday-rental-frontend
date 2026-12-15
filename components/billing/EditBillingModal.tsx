@@ -338,11 +338,16 @@ export default function EditBillingModal({
               className="mt-2 w-full rounded-md border border-[#dcd9d1] bg-white px-3 py-2.5 font-normal outline-none focus:border-[#397052] dark:border-white/10 dark:bg-[#1a1a1a] dark:text-white dark:focus:border-[#55a278]"
             >
               <option value="">Select an active resident</option>
-              {activeTenants.map((tenant) => (
-                <option key={tenant.id} value={tenant.id}>
-                  {tenant.fullName} (Room {tenant.room?.roomNumber ?? "-"})
-                </option>
-              ))}
+              {activeTenants.map((tenant) => {
+                const roomNumber =
+                  tenant.room?.roomNumber ??
+                  rooms.find((r) => r.id === Number(tenant.roomId))?.roomNumber;
+                return (
+                  <option key={tenant.id} value={tenant.id}>
+                    {tenant.fullName} (Room {roomNumber ?? "-"})
+                  </option>
+                );
+              })}
             </select>
           </label>
 
